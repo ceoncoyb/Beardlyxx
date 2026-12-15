@@ -1,0 +1,8 @@
+{
+  "name": "BEARDLY STUDIO · GANGx2",
+  "description": "Studio de flyers y copys BEARDLY. Edición GANGx2 · 19–20 dic 2026.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
