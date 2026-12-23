@@ -1,7 +1,6 @@
 /**
  * Event-specific configuration for MACHO ENCERRONA · 09 Jan 2027.
- * Kept separate from the historical GANGx2 campaign so old records and copy remain intact.
- * Ticket prices below are organizer-authorized; flyer output exposes only the door price.
+ * Isolated from historical GANGx2 data. Prices are organizer-authorized.
  */
 export const MACHO_ENCERRONA_2027 = {
   id: 'MACHO_ENCERRONA_2027',
@@ -18,7 +17,7 @@ export const MACHO_ENCERRONA_2027 = {
     acceptedRoles: ['ACTIVO', 'VERSATIL'] as const,
     excludedRoles: ['PASIVO_EXCLUSIVO'] as const,
     profileDescription: ['macho', 'maduro', 'grueso', 'bad boy'],
-    dynamic: 'Alternancia de roles, morbo compartido y fetiches similares; penetración entre versátiles y entre activos con versátiles.',
+    dynamic: 'Alternancia de roles, morbo compartido y fetiches similares; interacción entre activos y versátiles.',
     publicFilterLine: 'Activos y versátiles; no se admiten pasivos exclusivos.',
   },
   ticketing: {
@@ -30,47 +29,48 @@ export const MACHO_ENCERRONA_2027 = {
         id: 'PREVENTA_1',
         label: 'Preventa 1',
         price: 20,
-        endsAtLocal: '2026-12-23T23:59:59-05:00',
+        startsAtLocal: '2026-12-23T00:00:00-05:00',
+        endsAtLocal: '2026-12-27T23:59:59-05:00',
         publicPrice: false,
-        dmDisclosure: 'Reveal only after asking whether the prospect is attending alone or with a friend.',
       },
       {
         id: 'PREVENTA_2',
         label: 'Preventa 2',
-        price: 30,
-        endsAtLocal: '2027-01-01T23:59:59-05:00',
+        price: 25,
+        startsAtLocal: '2026-12-28T00:00:00-05:00',
+        endsAtLocal: '2027-01-03T23:59:59-05:00',
         publicPrice: false,
       },
       {
         id: 'PREVENTA_FINAL',
         label: 'Preventa final',
-        price: 40,
+        price: 30,
+        startsAtLocal: '2027-01-04T00:00:00-05:00',
         endsAtLocal: '2027-01-09T22:59:00-05:00',
         publicPrice: false,
       },
     ],
-    doorPrice: 50,
+    doorPrice: 35,
     publicFlyerPrice: {
       label: 'ENTRADA EN PUERTA',
-      price: 50,
+      price: 35,
     },
     friendPromotion: {
       enabled: true,
-      noDiscountDuring: ['PREVENTA_1'] as const,
       twoTicketPrices: [
-        { stageId: 'PREVENTA_1', price: 40, note: '2 × S/20; no discount.' },
-        { stageId: 'PREVENTA_2', price: 55 },
-        { stageId: 'PREVENTA_FINAL', price: 75 },
-        { stageId: 'DOOR', price: 95 },
+        { stageId: 'PREVENTA_1', price: 40, discount: 0 },
+        { stageId: 'PREVENTA_2', price: 45 },
+        { stageId: 'PREVENTA_FINAL', price: 55 },
+        { stageId: 'DOOR', price: 65 },
       ],
-      disclosure: 'Reveal only the currently valid two-ticket price after the prospect says they are attending with a friend. Never disclose future stage prices.',
+      disclosure: 'Ask whether attending alone or with a friend first. Reveal only the current stage price. Preventa 1 is full price for two, with no discount.',
     },
   },
   flyer: {
     showOnlyDoorPrice: true,
     hidePresalePrices: true,
     hideTwoTicketPrices: true,
-    doorPriceText: 'ENTRADA EN PUERTA: S/50',
+    doorPriceText: 'ENTRADA EN PUERTA: S/35',
   },
   funnel: {
     publicChannels: ['X', 'INSTAGRAM_FEED', 'INSTAGRAM_STORIES'],
@@ -80,7 +80,7 @@ export const MACHO_ENCERRONA_2027 = {
       'PERSONAL_CONTACT_AND_EVENT_EXPLANATION',
       'ASK_ATTENDING_ALONE_OR_WITH_FRIEND',
       'PERSONALIZED_CURRENT_TICKET_OFFER',
-      'OPTIONAL_LAWFUL_ADD_ON_IF_CONFIGURED',
+      'OPTIONAL_CONFIGURED_LAWFUL_ADD_ON',
       'PAYMENT_INSTRUCTIONS',
       'PAYMENT_VERIFICATION',
       'CONFIRMATION',
@@ -94,7 +94,6 @@ export const MACHO_ENCERRONA_2027 = {
     xCharacterLimit: 280,
     xHashtagLimit: 2,
     preferredHashtags: ['#MachoEncerrona', '#LimaNorte'],
-    handleCandidatesForManualReview: ['@LimaGayPal', '@gayperu_com', '@LimaGayNet', '@relatosgayperu'],
     doNotMassMention: true,
     mentionOnlyWhenRelevantOrPermissioned: true,
   },
