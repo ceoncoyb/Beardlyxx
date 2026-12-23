@@ -1,7 +1,7 @@
 /**
  * Event-specific configuration for MACHO ENCERRONA · 09 Jan 2027.
  * Kept separate from the historical GANGx2 campaign so old records and copy remain intact.
- * Unknown prices intentionally remain null; never infer or auto-publish them.
+ * Ticket prices below are organizer-authorized; flyer output exposes only the door price.
  */
 export const MACHO_ENCERRONA_2027 = {
   id: 'MACHO_ENCERRONA_2027',
@@ -23,6 +23,7 @@ export const MACHO_ENCERRONA_2027 = {
   },
   ticketing: {
     currency: 'PEN',
+    statedVariableCostPerAttendee: 10,
     capacityCountsOnly: 'PAYMENT_VERIFIED_AND_RESERVATION_CONFIRMED',
     stages: [
       {
@@ -30,37 +31,61 @@ export const MACHO_ENCERRONA_2027 = {
         label: 'Preventa 1',
         price: 20,
         endsAtLocal: '2026-12-23T23:59:59-05:00',
-        publicPrice: true,
+        publicPrice: false,
+        dmDisclosure: 'Reveal only after asking whether the prospect is attending alone or with a friend.',
       },
       {
         id: 'PREVENTA_2',
         label: 'Preventa 2',
-        price: null,
+        price: 30,
         endsAtLocal: '2027-01-01T23:59:59-05:00',
         publicPrice: false,
-        priceDisclosure: 'Reveal only when this stage begins and an authorized price is configured.',
       },
       {
         id: 'PREVENTA_FINAL',
         label: 'Preventa final',
-        price: null,
+        price: 40,
         endsAtLocal: '2027-01-09T22:59:00-05:00',
         publicPrice: false,
-        priceDisclosure: 'Reveal only when this stage begins and an authorized price is configured.',
       },
     ],
-    doorPrice: null,
+    doorPrice: 50,
+    publicFlyerPrice: {
+      label: 'ENTRADA EN PUERTA',
+      price: 50,
+    },
     friendPromotion: {
       enabled: true,
-      price: null,
-      note: 'Promotion for attending with a friend; do not quote or calculate until the organizer configures the exact price.',
+      noDiscountDuring: ['PREVENTA_1'] as const,
+      twoTicketPrices: [
+        { stageId: 'PREVENTA_1', price: 40, note: '2 × S/20; no discount.' },
+        { stageId: 'PREVENTA_2', price: 55 },
+        { stageId: 'PREVENTA_FINAL', price: 75 },
+        { stageId: 'DOOR', price: 95 },
+      ],
+      disclosure: 'Reveal only the currently valid two-ticket price after the prospect says they are attending with a friend. Never disclose future stage prices.',
     },
+  },
+  flyer: {
+    showOnlyDoorPrice: true,
+    hidePresalePrices: true,
+    hideTwoTicketPrices: true,
+    doorPriceText: 'ENTRADA EN PUERTA: S/50',
   },
   funnel: {
     publicChannels: ['X', 'INSTAGRAM_FEED', 'INSTAGRAM_STORIES'],
     groupStage: 'REQUEST_ACCESS_AND_MANUAL_APPROVAL',
     firstDmOpener: 'Vi que te mostraste interesado en ingresar a nuestro grupo de WhatsApp, donde organizamos la próxima MACHO ENCERRONA.',
-    dmSequence: ['PERSONAL_CONTACT', 'ROLE_AND_FIT_QUALIFICATION', 'PERSONALIZED_TICKET_OFFER', 'PAYMENT_INSTRUCTIONS', 'PAYMENT_VERIFICATION', 'CONFIRMATION'],
+    dmSequence: [
+      'PERSONAL_CONTACT_AND_EVENT_EXPLANATION',
+      'ASK_ATTENDING_ALONE_OR_WITH_FRIEND',
+      'PERSONALIZED_CURRENT_TICKET_OFFER',
+      'OPTIONAL_LAWFUL_ADD_ON_IF_CONFIGURED',
+      'PAYMENT_INSTRUCTIONS',
+      'PAYMENT_VERIFICATION',
+      'CONFIRMATION',
+    ],
+    askAloneOrWithFriendBeforeShowingPrices: true,
     preapprovalIsReservation: false,
     groupMembershipIsReservation: false,
     publishFullOfferPublicly: false,
