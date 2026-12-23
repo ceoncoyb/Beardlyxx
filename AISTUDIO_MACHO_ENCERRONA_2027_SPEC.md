@@ -14,13 +14,15 @@ Source of truth: `src/machoEncerronaCampaign.ts`. Do not duplicate dates, prices
 - WhatsApp pre-registration group: https://chat.whatsapp.com/BjedTwd2aOI03hkcXls5vl
 - Contact: +51 936 676 863
 
-## Ticket price stages
-- Preventa 1: S/20 through 23 Dec 2026 (Peru local time).
-- Preventa 2: through 01 Jan 2027. Price is unknown until its stage begins; store null and do not invent, estimate, or display a placeholder as a price.
-- Preventa final: through 09 Jan 2027 at 10:59 PM. Price is unknown until its stage begins.
-- Door price: not configured; show only that it may be higher, not a fabricated amount.
-- Friend promotion: exists, but exact price is not configured. Never calculate a discount or quote a price until the organizer enters it.
-- Do not carry over any GANGx2 price, discount, Yape/Plin holder, or prior payment data.
+## Ticket pricing — authorized schedule
+- Preventa 1: S/20 through 23 Dec 2026, 11:59 PM Lima time.
+- Preventa 2: S/30 through 01 Jan 2027, 11:59 PM Lima time.
+- Preventa final: S/40 through 09 Jan 2027, 10:59 PM Lima time.
+- Door: S/50.
+- Two-person offer: no discount during Preventa 1 (2 × current individual price = S/40). From Preventa 2 onward, offer S/55 for two tickets; during Preventa final, S/75 for two; at the door, S/95 for two. Do not apply this offer to Preventa 1.
+- Flyer disclosure rule: public flyers show **only** “ENTRADA EN PUERTA: S/50”. Do not print the three presale prices or two-person prices on public flyers. Reveal the currently valid presale price in individual DM conversations; never advertise a future stage's price early.
+- Prices are in PEN and are authoritative. Do not infer or change them in components.
+- The organizer's stated direct variable cost is S/10 per attendee. Do not discount Preventa 1; its S/20 price yields S/10 contribution per attendee before fixed costs. Keep two-person pricing above the S/20-per-person floor.
 
 ## Capacity and reservation logic
 1. Capacity is 15.
@@ -36,9 +38,10 @@ Source of truth: `src/machoEncerronaCampaign.ts`. Do not duplicate dates, prices
 - X: short discovery hook, event identity/date, compact filter, one CTA to request access. Maximum 280 characters including URL handling; keep hashtags to 0–2. Do not publish ticket add-ons, full commercial menu, private location, or long operational detail.
 - Instagram feed: visual identity and event proposition; filter and date; CTA to bio/link. No full price list.
 - Stories: sequence with distinct jobs: (1) curiosity, (2) scarcity/first presale deadline, (3) request access. Avoid reposting the full feed caption verbatim.
-- WhatsApp pre-registration group: practical event facts, filter, first presale price, next stages described as announced on their start date, and manual-approval notice. It is a pre-registration channel, not the reservation list.
-- First DM: conversational opener exactly along the lines of “Vi que te mostraste interesado en ingresar a nuestro grupo de WhatsApp, donde organizamos la próxima MACHO ENCERRONA.” Do not say “preaprobado” or “aprobado” at first contact. Then qualify role/profile and ask if attending alone or with a friend.
-- Offer DM: only after qualification, disclose the currently valid ticket price and configured friend promotion. Any add-on must be a lawful, non-controlled product; do not build sales/catalog flows for drug-coded or controlled substances.
+- Public flyer price field: display only “ENTRADA EN PUERTA: S/50”; do not show presale or two-person prices.
+- WhatsApp pre-registration group: practical event facts, filter, current first presale price, next stages described as announced on their start date, and manual-approval notice. It is a pre-registration channel, not the reservation list.
+- First DM: conversational opener exactly along the lines of “Vi que te mostraste interesado en ingresar a nuestro grupo de WhatsApp, donde organizamos la próxima MACHO ENCERRONA.” Then give a concise event/theme explanation, ask whether the prospect is coming alone or with a friend, and only then send the relevant current ticket offer.
+- Offer DM: reveal only the current stage's authorized price. Do not offer a two-person discount in Preventa 1. From Preventa 2 onward, use the configured two-person price. Do not dump all future prices into one message.
 - Close DM: provide organizer-configured payment instructions, verify payment manually, then confirm reservation and decrement capacity.
 - Confirmation DM: only after verified payment and reservation confirmation; communicate private location/logistics separately.
 
@@ -46,7 +49,7 @@ Source of truth: `src/machoEncerronaCampaign.ts`. Do not duplicate dates, prices
 - Maintain a distinct message per funnel stage; do not repeat all event facts in every message.
 - Do not use “15 cupos” as artificial scarcity after confirmed count changes; derive remaining spots from 15 minus confirmed reservations.
 - Show “15 cupos” only before reservations or show the live remaining count thereafter.
-- Do not invent testimonials, attendance, engagement metrics, follower counts, prices, or sold-out claims.
+- Do not invent testimonials, attendance, engagement metrics, follower counts, or sold-out claims.
 - No automated unsolicited mass DMs, bulk mentions, or mass tagging. Respect opt-outs and platform policies.
 - X output must be validated against the 280-character limit before copy/export; URL character accounting should follow X's t.co behavior or conservatively count full URL as 23 characters.
 - Use no more than two relevant hashtags on X. Preferred: #MachoEncerrona #LimaNorte.
